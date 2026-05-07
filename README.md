@@ -95,3 +95,107 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+# Libraries Used
+
+This project uses the following key libraries:
+
+- **`react-native-gesture-handler`** - For handling touch gestures in React Native
+- **`react-native-gesture-image-viewer`** - For pinch-to-zoom, rotate, and pan images in fullscreen
+- **`react-native-reanimated`** - For smooth animations
+- **`react-native-safe-area-context`** - For safe area handling
+- **`react-native-vector-icons`** - For icons (EvilIcons, FontAwesome, Ionicons)
+- **`react-native-worklets`** - Required dependency for reanimated v4
+
+# How to Install react-native-gesture-image-viewer
+
+```sh
+npm install react-native-gesture-image-viewer react-native-reanimated react-native-worklets react-native-gesture-handler
+```
+
+Or with Yarn:
+
+```sh
+yarn add react-native-gesture-image-viewer react-native-reanimated react-native-worklets react-native-gesture-handler
+```
+
+For **iOS**, run:
+
+```sh
+cd ios && pod install
+```
+
+# How to Use ImagePreview.tsx
+
+The `ImagePreview` component provides a fullscreen image viewer with gestures support (pinch-to-zoom, rotate, pan, swipe between images).
+
+## Basic Usage
+
+```tsx
+import ImagePreview from './src/components/ImagePreview';
+
+function App() {
+  return <ImagePreview />;
+}
+```
+
+## Props & Configuration
+
+The component accepts:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `IMAGES` | `string[]` | Array of image URLs to display |
+| `visible` | `boolean` | Controls Modal visibility |
+| `selectedIndex` | `number` | Initial image index to show |
+
+## Key Features
+
+- **Pinch-to-zoom**: Two-finger pinch gesture
+- **Rotate**: Tap rotate buttons or use `rotate()` controller
+- **Pan**: Single finger drag when zoomed
+- **Swipe navigation**: Swipe left/right to change images
+- **Page indicator**: Shows current position (e.g., "2 / 4")
+
+## Customizing Images
+
+Edit the `IMAGES` array in `src/components/ImagePreview.tsx`:
+
+```tsx
+const IMAGES = [
+  'https://example.com/image1.jpg',
+  'https://example.com/image2.jpg',
+  // add more images...
+];
+```
+
+## Using Controllers
+
+The component exposes controllers for programmatic control:
+
+```tsx
+const { goToIndex, goToNext, goToPrevious, rotate } = useGestureViewerController();
+const { currentIndex, totalCount } = useGestureViewerState();
+
+// Navigate to specific image
+goToIndex(2);
+
+// Navigate to next/previous
+goToNext();
+goToPrevious();
+
+// Rotate 90 degrees clockwise or counter-clockwise
+rotate(90);      // rotate left
+rotate(90, false); // rotate right
+```
+
+## Required Setup
+
+In your `babel.config.js`, add the worklets plugin:
+
+```js
+module.exports = {
+  presets: ['module:@react-native/babel-preset'],
+  plugins: ['react-native-worklets/plugin'],
+};
+```
