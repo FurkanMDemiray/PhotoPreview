@@ -199,3 +199,12 @@ module.exports = {
   plugins: ['react-native-worklets/plugin'],
 };
 ```
+
+## Preview
+
+| Photo Preview |
+| :---: |
+| <video src="https://github.com/user-attachments/assets/ccf2d3e1-1cd0-48d7-a6a8-1186510d9cb8" controls></video> |
+
+
+
